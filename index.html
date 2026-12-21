@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b25">
+  <meta name="description" content="Una pequeña experiencia interactiva para celebrar la magia de la Navidad.">
+  <title>Una noche antes de Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Italianno&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Inicio">✦ <span>Una noche antes de Navidad</span></a>
+    <div class="top-actions">
+      <label class="music-upload" for="musicFile" title="Elegir música navideña">
+        <span aria-hidden="true">♫</span><span class="music-label">Añadir música</span>
+      </label>
+      <input id="musicFile" type="file" accept="audio/*" hidden>
+      <button class="sound-button" id="soundButton" type="button" aria-label="Activar música" title="Activar o pausar música">♫</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="scene scene-room active" id="roomScene" aria-labelledby="mainTitle">
+      <div class="room-wall">
+        <div class="garland"><span>✦</span><i></i><span>✧</span><i></i><span>✦</span><i></i><span>✧</span></div>
+        <div class="window" id="roomWindow" role="button" tabindex="0" aria-label="Mirar por la ventana: Santa Claus cruza el cielo">
+          <div class="moon"></div><div class="window-snow"></div>
+          <div class="window-mountain mountain-one"></div><div class="window-mountain mountain-two"></div>
+          <div class="window-cross vertical"></div><div class="window-cross horizontal"></div>
+<div class="santa-flight" aria-hidden="true"><svg viewBox="0 0 420 90" xmlns="http://www.w3.org/2000/svg">
+<defs><symbol id="deer" viewBox="0 0 50 40"><g fill="#8a5632" stroke="#8a5632" stroke-linecap="round"><ellipse cx="21" cy="19" rx="14" ry="6.5" stroke="none"/><path d="M31 16 L38 7 L44 8 L48 12 L43 14 L38 21 Z" stroke="none"/><path d="M7 17 L3 21" stroke-width="2"/><path d="M30 23 L37 31 M27 24 L26 33 M13 24 L6 31 M16 25 L17 33" stroke-width="2.4" fill="none"/><path d="M40 7 L38 1 M38.5 3.5 L35 2 M41.5 7 L45 1.5 M43 4 L46 4" stroke="#e0c392" stroke-width="1.3" fill="none"/></g></symbol></defs>
+<g class="sparks" fill="#ffe9a8"><circle cx="30" cy="52" r="1.6"/><circle cx="16" cy="45" r="1.2"/><circle cx="6" cy="58" r="1.5"/><circle cx="22" cy="64" r="1"/></g>
+<path d="M150 44 Q200 36 226 40 T280 44 T332 40" stroke="#e8c98c" stroke-width=".9" fill="none"/>
+<g class="gal"><use href="#deer" x="204" y="26" width="50" height="40"/></g>
+<g class="gal g2"><use href="#deer" x="256" y="20" width="50" height="40"/></g>
+<g class="gal"><use href="#deer" x="308" y="26" width="50" height="40"/></g>
+<g class="gal g2"><use href="#deer" x="360" y="20" width="50" height="40"/><circle cx="408" cy="32" r="6" fill="#ff3b3b" opacity=".35"/><circle cx="408" cy="32" r="2.6" fill="#ff5a4f"/></g>
+<path d="M44 80 H150 Q166 80 166 62 M70 72 V80 M122 72 V80" stroke="#e8c98c" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M46 46 H150 C150 66 138 72 120 72 H66 C52 72 46 62 46 46 Z" fill="#a3282f" stroke="#e8c98c" stroke-width="1.5"/>
+<path d="M146 46 Q162 44 158 32" stroke="#e8c98c" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="58" cy="38" rx="14" ry="13" fill="#7a4a2d"/><path d="M52 27 Q58 31 64 27" stroke="#e8c98c" stroke-width="2" fill="none"/>
+<path d="M74 48 Q76 30 96 32 Q116 32 118 48 Z" fill="#c8393f"/>
+<path d="M112 38 L130 44" stroke="#c8393f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="97" cy="24" r="8" fill="#f0c8a3"/><path d="M89 25 Q97 44 105 25 Q97 30 89 25 Z" fill="#fff"/>
+<path d="M88 22 Q90 6 106 14 L107 22 Z" fill="#c8393f"/><path d="M88 21.5 H107" stroke="#fff" stroke-width="4"/><circle cx="108" cy="13" r="3.4" fill="#fff"/>
+</svg></div>
+<span class="window-hojo" aria-hidden="true">¡Jo, jo, jo!</span>
+<span class="window-hint" aria-hidden="true">✦ toca la ventana</span>
+        </div>
+        <div class="wall-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="wall-panels" aria-hidden="true"></div>
+        <div class="window-flakes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="hanging-ornaments" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="wall-copy">
+          <p class="eyebrow">Una pequeña pausa para sentir la magia</p>
+          <h1 id="mainTitle">La Navidad<br><em>ha llegado.</em></h1>
+          <p class="intro-copy">A veces, todo lo que necesitamos es detenernos un instante y volver a mirar el mundo con asombro.</p>
+          <button class="gold-button" id="beginButton" type="button">Comenzar el viaje <span>→</span></button>
+        </div>
+        <div class="tree" aria-label="Árbol de Navidad decorado">
+          <div class="tree-star">✦</div>
+          <div class="tree-shape tree-back"></div>
+          <div class="tree-shape tree-mid"></div>
+          <div class="tree-shape tree-front"></div>
+          <div class="tree-garland garland-one"></div><div class="tree-garland garland-two"></div><div class="tree-garland garland-three"></div>
+          <div class="tree-ornaments"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="tree-light-chain" aria-hidden="true"></div>
+          <div class="tree-trunk"></div>
+          <div class="presents" aria-label="Regalos de Navidad">
+            <button class="gift gift-red" type="button" data-effect="stars" aria-label="Abrir regalo rojo"><span class="gift-ribbon"></span><span class="gift-bow"></span></button>
+            <button class="gift gift-green" type="button" data-effect="bells" aria-label="Abrir regalo verde"><span class="gift-ribbon"></span><span class="gift-bow"></span></button>
+            <button class="gift gift-gold" type="button" data-effect="snow" aria-label="Abrir regalo dorado"><span class="gift-ribbon"></span><span class="gift-bow"></span></button>
+            <button class="gift gift-plum" type="button" data-effect="message" data-message="Deseo que esta Navidad esté llena de pequeños momentos extraordinarios. A veces, ahí es donde vive la verdadera magia." aria-label="Abrir regalo morado"><span class="gift-ribbon"></span><span class="gift-bow"></span></button>
+          </div>
+        </div>
+        <div class="mantel"><div class="mantel-edge"></div></div>
+        <div class="rug" aria-hidden="true"></div>
+        <button class="snowglobe" id="snowGlobe" type="button" aria-label="Agitar la esfera de nieve" title="Agita la esfera">
+          <span class="globe-body">
+            <span class="globe-glow"></span>
+            <span class="globe-glass">
+              <span class="g-tree t1"></span><span class="g-tree t2"></span><span class="g-tree t3"></span>
+              <span class="g-hill h2"></span><span class="g-hill h1"></span>
+              <span class="globe-runners"><div class="runner r2" style="--skin:#c28a64"><svg viewBox="0 0 40 60" width="40" height="60" aria-hidden="true"><g class="leg leg-b"><path d="M18 25 L19 35 L14 44" stroke="var(--skin)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 44.5 L17 44.5" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/></g><g class="arm arm-b"><path d="M22 13 L17 20" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/><path d="M17 20 L23 23" stroke="var(--skin)" stroke-width="2.4" stroke-linecap="round"/></g><path d="M22 12 L18 26" stroke="#0c0e10" stroke-width="7.5" stroke-linecap="round"/><path d="M21.5 14 L18.6 23" stroke="#5d6b77" stroke-width="1" stroke-linecap="round"/><path d="M14.5 24 H22 L22.5 30 H14 Z" fill="#0c0e10"/><circle cx="25" cy="6.5" r="4.4" fill="var(--skin)"/><path d="M20.4 6.3 Q25 .6 29.4 6 Z M28 5.5 H32.5" fill="#0c0e10" stroke="#0c0e10" stroke-width="1.6" stroke-linecap="round"/><g class="leg leg-a"><path d="M18 25 L19 35 L14 44" stroke="var(--skin)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 44.5 L17 44.5" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/></g><g class="arm arm-a"><path d="M22 13 L17 20" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/><path d="M17 20 L23 23" stroke="var(--skin)" stroke-width="2.4" stroke-linecap="round"/></g></svg></div><div class="runner r3" style="--skin:#e0b08c"><svg viewBox="0 0 40 60" width="40" height="60" aria-hidden="true"><g class="leg leg-b"><path d="M18 25 L19 35 L14 44" stroke="var(--skin)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 44.5 L17 44.5" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/></g><g class="arm arm-b"><path d="M22 13 L17 20" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/><path d="M17 20 L23 23" stroke="var(--skin)" stroke-width="2.4" stroke-linecap="round"/></g><path d="M22 12 L18 26" stroke="#0c0e10" stroke-width="7.5" stroke-linecap="round"/><path d="M21.5 14 L18.6 23" stroke="#5d6b77" stroke-width="1" stroke-linecap="round"/><path d="M14.5 24 H22 L22.5 30 H14 Z" fill="#0c0e10"/><circle cx="25" cy="6.5" r="4.4" fill="var(--skin)"/><path d="M20.4 6.3 Q25 .6 29.4 6 Z M28 5.5 H32.5" fill="#0c0e10" stroke="#0c0e10" stroke-width="1.6" stroke-linecap="round"/><g class="leg leg-a"><path d="M18 25 L19 35 L14 44" stroke="var(--skin)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 44.5 L17 44.5" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/></g><g class="arm arm-a"><path d="M22 13 L17 20" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/><path d="M17 20 L23 23" stroke="var(--skin)" stroke-width="2.4" stroke-linecap="round"/></g></svg></div><div class="runner r1" style="--skin:#8a5a3c"><svg viewBox="0 0 40 60" width="40" height="60" aria-hidden="true"><g class="leg leg-b"><path d="M18 25 L19 35 L14 44" stroke="var(--skin)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 44.5 L17 44.5" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/></g><g class="arm arm-b"><path d="M22 13 L17 20" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/><path d="M17 20 L23 23" stroke="var(--skin)" stroke-width="2.4" stroke-linecap="round"/></g><path d="M22 12 L18 26" stroke="#0c0e10" stroke-width="7.5" stroke-linecap="round"/><path d="M21.5 14 L18.6 23" stroke="#5d6b77" stroke-width="1" stroke-linecap="round"/><path d="M14.5 24 H22 L22.5 30 H14 Z" fill="#0c0e10"/><circle cx="25" cy="6.5" r="4.4" fill="var(--skin)"/><path d="M20.4 6.3 Q25 .6 29.4 6 Z M28 5.5 H32.5" fill="#0c0e10" stroke="#0c0e10" stroke-width="1.6" stroke-linecap="round"/><g class="leg leg-a"><path d="M18 25 L19 35 L14 44" stroke="var(--skin)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 44.5 L17 44.5" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/></g><g class="arm arm-a"><path d="M22 13 L17 20" stroke="#0c0e10" stroke-width="3.4" stroke-linecap="round"/><path d="M17 20 L23 23" stroke="var(--skin)" stroke-width="2.4" stroke-linecap="round"/></g></svg></div></span>
+              <span class="globe-snow"><i style="--l:43%;--d:-5.7s;--t:5.4s;--s:2px;--x:-12px"></i><i style="--l:70%;--d:-0.6s;--t:6.0s;--s:4px;--x:-8px"></i><i style="--l:6%;--d:-0.5s;--t:5.5s;--s:2px;--x:-12px"></i><i style="--l:72%;--d:-2.5s;--t:6.9s;--s:2px;--x:-7px"></i><i style="--l:82%;--d:-3.8s;--t:7.3s;--s:4px;--x:4px"></i><i style="--l:52%;--d:-0.3s;--t:4.8s;--s:4px;--x:13px"></i><i style="--l:19%;--d:-1.7s;--t:4.5s;--s:2px;--x:4px"></i><i style="--l:41%;--d:-3.4s;--t:6.4s;--s:2px;--x:4px"></i><i style="--l:75%;--d:-3.8s;--t:5.3s;--s:4px;--x:8px"></i><i style="--l:10%;--d:-3.4s;--t:6.2s;--s:3px;--x:7px"></i><i style="--l:70%;--d:-2.6s;--t:5.1s;--s:4px;--x:0px"></i><i style="--l:48%;--d:-1.8s;--t:6.8s;--s:2px;--x:-12px"></i><i style="--l:75%;--d:-1.8s;--t:5.7s;--s:3px;--x:9px"></i><i style="--l:59%;--d:-1.7s;--t:7.4s;--s:2px;--x:2px"></i><i style="--l:55%;--d:-1.0s;--t:5.2s;--s:3px;--x:-1px"></i><i style="--l:7%;--d:-5.8s;--t:4.3s;--s:4px;--x:4px"></i><i style="--l:42%;--d:-2.0s;--t:5.2s;--s:3px;--x:4px"></i><i style="--l:60%;--d:-0.4s;--t:4.3s;--s:3px;--x:1px"></i><i style="--l:91%;--d:-4.0s;--t:4.2s;--s:3px;--x:6px"></i><i style="--l:75%;--d:-6.0s;--t:6.9s;--s:3px;--x:8px"></i><i style="--l:51%;--d:-5.3s;--t:5.2s;--s:3px;--x:-3px"></i><i style="--l:23%;--d:-3.7s;--t:5.7s;--s:2px;--x:10px"></i><i style="--l:38%;--d:-0.8s;--t:4.9s;--s:3px;--x:13px"></i><i style="--l:65%;--d:-0.5s;--t:5.6s;--s:4px;--x:-6px"></i><i style="--l:19%;--d:-4.9s;--t:7.0s;--s:3px;--x:8px"></i><i style="--l:55%;--d:-5.9s;--t:6.4s;--s:3px;--x:-7px"></i><i style="--l:21%;--d:-0.5s;--t:4.5s;--s:2px;--x:-14px"></i><i style="--l:64%;--d:-5.0s;--t:4.6s;--s:3px;--x:-14px"></i></span>
+            </span>
+            <span class="globe-base"></span>
+            <span class="globe-plaque"><img src="logo-mic.png" alt="Logo Mic Mic Running" width="30" height="26"></span>
+          </span>
+        </button>
+        <div class="room-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="scene-caption">Que la luz encuentre siempre el camino a casa.</div>
+    </section>
+
+    <section class="scene letter-scene" id="letterScene" aria-labelledby="letterTitle">
+      <div class="letter-wrap sealed" id="letterWrap">
+        <button class="wax-seal" id="waxSeal" type="button" aria-label="Romper el sello para abrir la carta"><b>✦</b><small>Toca para abrir</small></button>
+        <span class="quill" id="quill" aria-hidden="true">✒︎</span>
+        <div class="letter-decoration">❧</div>
+        <p class="eyebrow">Un mensaje para esta noche</p>
+        <h2 id="letterTitle" data-write>Querida Navidad,</h2>
+        <div class="letter-rule"></div>
+        <p class="letter-text" data-write>No necesitamos grandes cosas para encontrar la magia. A veces vive en una luz encendida, en una canción que conocemos de memoria, en una mesa compartida o en la alegría sencilla de estar aquí.</p>
+        <p class="letter-text" data-write>Que esta temporada nos recuerde la importancia de agradecer lo que tenemos, abrazar a quienes queremos y conservar un lugar para la esperanza.</p>
+        <p class="letter-signature" data-write>Que nunca nos falten motivos para volver a creer.</p>
+        <div class="sign-row" id="signRow"><label class="sr-only" for="nameInput">Tu nombre</label><input id="nameInput" maxlength="24" placeholder="Firma con tu nombre (opcional)" autocomplete="off"><button class="text-button" id="signBtn" type="button">Firmar ✒︎</button></div>
+        <p class="signed-name" id="signedName" aria-live="polite"></p>
+        <div class="letter-actions"><button class="text-button letter-skip" id="letterSkip" type="button">Mostrar completa</button><button class="gold-button" id="toWinterButton" type="button">Descubrir la noche <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section class="scene winter-scene" id="winterScene" aria-labelledby="winterTitle">
+      <div class="aurora"></div>
+      <div class="winter-stars" aria-hidden="true"></div>
+      <div class="winter-content">
+        <p class="eyebrow">Bajo el mismo cielo</p>
+        <h2 id="winterTitle">Que la magia<br><em>nos encuentre.</em></h2>
+        <p>Que haya paz en nuestros hogares, calidez en nuestros encuentros y luz incluso en los días más fríos.</p>
+        <p class="listen-progress" id="listenProgress" aria-live="polite">Toca a quienes rodean el árbol · <b id="heardCount">0</b>/11</p>
+        <button class="gold-button" id="finaleButton" type="button">Encender la Navidad <span>✦</span></button>
+      </div>
+      <div class="wish-bubble" id="wishBubble" role="status" aria-live="polite"></div>
+      <div class="snow-hills"><div></div><div></div><div></div></div>
+      <div class="winter-tree">
+        <div class="winter-star">✦</div><div class="winter-layer l1"></div><div class="winter-layer l2"></div><div class="winter-layer l3"></div>
+        <i class="tree-light light-a"></i><i class="tree-light light-b"></i><i class="tree-light light-c"></i><i class="tree-light light-d"></i><i class="tree-light light-e"></i>
+        <div class="winter-trunk"></div><div class="tree-glow"></div>
+      </div>
+      <svg class="winter-people" viewBox="0 0 560 150" aria-label="Personas reunidas alrededor del árbol" role="img">
+<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffd47a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd47a" stop-opacity="0"/></radialGradient>
+<symbol id="person" viewBox="0 0 40 100"><rect x="13" y="62" width="6" height="34" style="fill:#15222b"/><rect x="21" y="62" width="6" height="34" style="fill:#15222b"/><rect x="11" y="92" width="9" height="6" rx="2" style="fill:#0b1317"/><rect x="21" y="92" width="9" height="6" rx="2" style="fill:#0b1317"/>
+<path d="M8 36 L3 62 M32 36 L37 62" style="stroke:var(--coat)" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="3" cy="64" r="3" style="fill:#e6c1a0"/><circle cx="37" cy="64" r="3" style="fill:#e6c1a0"/>
+<path d="M8 34 Q20 26 32 34 L36 74 Q20 80 4 74 Z" style="fill:var(--coat)"/><path d="M11 31 Q20 38 29 31 L29 37 Q20 43 11 37 Z M24 38 L28 56 L23 57 Z" style="fill:var(--scarf)"/>
+<circle cx="20" cy="20" r="8.5" style="fill:#e6c1a0"/><path d="M11 18 Q11 6 20 6 Q29 6 29 18 Z" style="fill:var(--hat)"/><rect x="10.5" y="16" width="19" height="4" rx="2" style="fill:#f3ead8"/><circle cx="20" cy="5" r="3" style="fill:#fff"/></symbol></defs>
+<ellipse cx="62" cy="148" rx="33" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl" href="#person" x="38.4" y="32" width="47.2" height="118" style="--coat:#b3333c;--scarf:#f1e2bb;--hat:#2b6b57;--i:0"/><ellipse cx="104" cy="148" rx="21" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl kid" href="#person" x="89.2" y="76" width="29.6" height="74" style="--coat:#d1a24a;--scarf:#b3333c;--hat:#2b6b57;--i:1"/><ellipse cx="168" cy="148" rx="34" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl" href="#person" x="143.6" y="28" width="48.8" height="122" style="--coat:#33506b;--scarf:#e8c98c;--hat:#b3333c;--i:2"/><ellipse cx="214" cy="148" rx="20" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl kid" href="#person" x="200.0" y="80" width="28.0" height="70" style="--coat:#2f7f7a;--scarf:#f1e2bb;--hat:#d1a24a;--i:3"/><ellipse cx="262" cy="148" rx="18" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl kid" href="#person" x="249.2" y="86" width="25.6" height="64" style="--coat:#c8454d;--scarf:#e8c98c;--hat:#f1e2bb;--i:4"/><ellipse cx="304" cy="148" rx="18" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl kid" href="#person" x="290.8" y="84" width="26.4" height="66" style="--coat:#4f6fa8;--scarf:#f1e2bb;--hat:#b3333c;--i:5"/><ellipse cx="352" cy="148" rx="34" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl" href="#person" x="328.0" y="30" width="48.0" height="120" style="--coat:#6d3a63;--scarf:#e8c98c;--hat:#f1e2bb;--i:6"/><ellipse cx="394" cy="148" rx="21" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl kid" href="#person" x="378.8" y="74" width="30.4" height="76" style="--coat:#b3333c;--scarf:#f1e2bb;--hat:#33506b;--i:7"/><ellipse cx="448" cy="148" rx="35" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl" href="#person" x="423.2" y="26" width="49.6" height="124" style="--coat:#3d6a4d;--scarf:#b3333c;--hat:#b3333c;--i:8"/><ellipse cx="500" cy="148" rx="32" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl" href="#person" x="476.8" y="34" width="46.4" height="116" style="--coat:#b9824a;--scarf:#2b6b57;--hat:#f1e2bb;--i:9"/><ellipse cx="538" cy="148" rx="20" ry="4" fill="#0a1a24" opacity=".35"/><use class="ppl kid" href="#person" x="523.6" y="78" width="28.8" height="72" style="--coat:#3d6aa8;--scarf:#e8c98c;--hat:#b3333c;--i:10"/>
+<g class="lantern"><rect x="188" y="108" width="7" height="10" rx="1.5" fill="#ffd47a"/><circle cx="191.5" cy="113" r="16" fill="url(#lg)"/></g>
+<rect x="371" y="118" width="9" height="9" fill="#c8393f"/><path d="M375.5 118 V127 M371 122.5 H380" stroke="#e8c98c" stroke-width="1.2"/>
+</svg>
+    </section>
+
+    <section class="scene finale-scene" id="finaleScene" aria-labelledby="finaleTitle">
+      <div class="sky-wishes" id="skyWishes"></div>
+      <div class="finale-card">
+        <div class="finale-star">✧</div>
+        <p class="eyebrow">Con los mejores deseos</p>
+        <h2 id="finaleTitle">¡Feliz Navidad!<span class="finale-name" id="finaleName"></span></h2>
+        <p>Que la ilusión de esta noche permanezca contigo durante todo el año.</p>
+        <p class="countdown" id="countdown"></p>
+        <div class="wish-box"><label class="eyebrow" for="wishInput">Pide un deseo a la primera estrella</label><div class="wish-row"><input id="wishInput" maxlength="80" placeholder="Escribe tu deseo…" autocomplete="off"><button class="gold-button" id="wishBtn" type="button">Enviar <span>✦</span></button></div></div>
+        <div class="finale-divider">✦ ✧ ✦</div>
+        <button class="text-button" id="restartButton" type="button">Volver a vivir la experiencia ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle" aria-hidden="true">
+    <div class="gift-modal-card">
+      <button class="gift-modal-close" id="giftModalClose" type="button" aria-label="Cerrar mensaje">×</button>
+      <div class="modal-sparkle">✧</div>
+      <p class="eyebrow">Un pequeño regalo para ti</p>
+      <h2 id="giftModalTitle">Una sorpresa navideña</h2>
+      <p class="gift-modal-message" id="giftModalMessage"></p>
+      <button class="gold-button" id="giftModalOk" type="button">Guardar en el corazón <span>✦</span></button>
+    </div>
+  </div>
+  <footer class="footer"><span>Hecho para celebrar la magia de la Navidad</span><span>✦</span></footer>
+  <audio id="christmasAudio" loop preload="none"></audio>
+  <script src="main.js"></script>
+</body>
+</html>
