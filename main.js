@@ -322,7 +322,7 @@ nameInput.addEventListener("keydown", e => { if (e.key === "Enter") signLetter()
 // ---------- Árbol: cada persona comparte un deseo ----------
 const wishesList = [
   ["Marta", "Que nunca falte una mesa grande, llena de amor y con sitio para uno más."],
-  ["Cayo", "Que esta Navidad esté llena de sorpresas, risas y momentos mágicos."],
+  ["Mario", "Que esta Navidad esté llena de sorpresas, risas y momentos mágicos."],
   ["Brian", "Que ninguna luz navideña deje de iluminar el camino de quien busca volver a casa."],
   ["Karen", "Que Santa traiga mucha felicidad y que nunca se olvide de mis amigos."],
   ["Juan", "Quiero una Navidad llena de juegos, risas y momentos inolvidables con mis amigos."],
