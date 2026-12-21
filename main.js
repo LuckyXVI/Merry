@@ -547,7 +547,7 @@ async function heist() {
   sayToast(heistMessage(stealing));
 }
 function heistMessage(stealing) {
-  if (!stealing) return "¡El Grinch volvió vestido de Santa y devolvió todos los regalos!";
+  if (!stealing) return "¡Con el corazón tres veces más grande, el Grinch regresó vestido de Santa para devolver cada uno de los regalos!";
   const left = winterScene.querySelectorAll(".tgift:not(.stolen)").length;
   return left ? `¡El gruñon del Grinch se llevó un regalo! Quedan ${left}.` : "¡Se llevó el último regalo! Ya no queda ninguno bajo el árbol…";
 }
