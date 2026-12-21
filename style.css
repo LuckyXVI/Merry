@@ -535,7 +535,12 @@ body.modal-open {overflow:hidden;}
 .thief .held {opacity:0;}
 .thief.holding .held {opacity:1;}
 .thief-bubble {position:absolute;left:50%;top:-22px;transform:translateX(-50%) scale(.6);white-space:nowrap;padding:6px 12px;border-radius:14px;background:#f8edd6;color:#2d4a10;font:italic 600 15px var(--serif);opacity:0;transition:opacity .25s,transform .25s;}
-.thief.holding:not(.flip) .thief-bubble {opacity:1;transform:translateX(-50%) scale(1);}
+.thief.speak:not(.flip) .thief-bubble {opacity:1;transform:translateX(-50%) scale(1);}
 .heist-toast {position:absolute;z-index:9;left:50%;top:84px;transform:translate(-50%,-8px);max-width:min(88vw,420px);padding:10px 16px;text-align:center;background:#0b1b20ee;border:1px solid #b8ff4a88;color:#e9ffc0;font:italic 17px/1.3 var(--serif);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;}
 .heist-toast.show {opacity:1;transform:translate(-50%,0);}
 @media(max-width:700px) {.thief {bottom:calc(8% - 6px);}}
+
+.thief-svg .suit {display:none;}
+.thief.santa .thief-svg .suit {display:inline;}
+.thief.santa .thief-svg .tinyhat {display:none;}
+.thief.santa .thief-svg {filter:drop-shadow(0 0 10px #ffd98a66);}

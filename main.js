@@ -485,7 +485,7 @@ function nudgeLocked() {
 // ---------- Sorpresa: tocar el árbol 3 veces seguidas ----------
 const thief = document.getElementById("thief");
 const heistToast = document.getElementById("heistToast");
-let treeTaps = 0, lastTreeTap = 0, heistBusy = false, toastTimer;
+let treeTaps = 0, lastTreeTap = 0, heistBusy = false, heistStage = 0, stolenGift = null, toastTimer;
 function onTreeTap() {
   const now = performance.now();
   treeTaps = now - lastTreeTap < 900 ? treeTaps + 1 : 1;
@@ -500,28 +500,54 @@ function sayToast(text) {
 }
 function resetHeist() {
   winterScene.querySelectorAll(".tgift").forEach(g => g.classList.remove("stolen"));
-  thief.className = "thief"; heistBusy = false; heistToast.classList.remove("show");
+  thief.className = "thief"; heistBusy = false; heistStage = 0; stolenGift = null;
+  heistToast.classList.remove("show");
 }
+function setBubble(text) { thief.querySelector(".thief-bubble").textContent = text; }
+function setHeld(gift) {
+  const fill = gift.querySelector("rect")?.getAttribute("fill");
+  if (fill) thief.querySelector(".held rect")?.setAttribute("fill", fill);
+}
+// Primer triple toque: roba un regalo. Segundo: vuelve vestido de Santa y lo devuelve.
 async function heist() {
   if (heistBusy) return;
-  const gifts = [...winterScene.querySelectorAll(".tgift:not(.stolen)")];
-  if (!gifts.length) { sayToast("Ya no queda ningún regalo bajo el árbol… ¡el duende se los llevó todos!"); return; }
   heistBusy = true;
-  const gift = gifts[Math.floor(Math.random() * gifts.length)];
-  if (reduceMotion) { gift.classList.add("stolen"); sayToast("¡Un duende gruñón se llevó un regalo!"); heistBusy = false; return; }
+  // Roba un regalo por cada triple toque; cuando ya no queda ninguno, vuelve vestido de Santa y los devuelve todos.
+  const remaining = [...winterScene.querySelectorAll(".tgift:not(.stolen)")];
+  const stealing = remaining.length > 0;
+  const gifts = stealing ? remaining : [...winterScene.querySelectorAll(".tgift.stolen")];
+  const gift = stealing ? gifts[Math.floor(Math.random() * gifts.length)] : gifts[Math.floor(gifts.length / 2)];
+  if (reduceMotion) {
+    if (stealing) { gift.classList.add("stolen"); sayToast(heistMessage(true)); }
+    else { gifts.forEach(g => g.classList.remove("stolen")); sayToast(heistMessage(false)); }
+    heistBusy = false; return;
+  }
   const s = winterScene.getBoundingClientRect(), gr = gift.getBoundingClientRect();
   const W = thief.offsetWidth, target = gr.left + gr.width / 2 - s.left - .114 * W - 6;
-  thief.className = "thief on"; thief.style.setProperty("--dur", "0s"); thief.style.setProperty("--x", `${s.width + 30}px`);
+  thief.className = stealing ? "thief on" : "thief on santa holding";
+  if (!stealing) { setHeld(gift); setBubble("¡Ho, ho, ho! ¡Feliz Navidad!"); } else setBubble("¡Ji, ji, ji!");
+  thief.style.setProperty("--dur", "0s"); thief.style.setProperty("--x", `${s.width + 30}px`);
   void thief.offsetWidth;
   thief.style.setProperty("--dur", "2.4s"); thief.style.setProperty("--x", `${target}px`); thief.classList.add("walking");
   await wait(2500); thief.classList.remove("walking");
   await wait(450);
-  gift.classList.add("stolen"); thief.classList.add("holding");
-  const r = gift.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top, 12);
-  await wait(1700);
-  thief.classList.add("flip", "walking"); thief.style.setProperty("--dur", "1.5s"); thief.style.setProperty("--x", `${s.width + 40}px`);
+  const r = gift.getBoundingClientRect();
+  if (stealing) {
+    setHeld(gift); gift.classList.add("stolen"); thief.classList.add("holding", "speak");
+    sparkBurst(r.left + r.width / 2, r.top, 12);
+  } else {
+    gifts.forEach(g => g.classList.remove("stolen")); thief.classList.remove("holding"); thief.classList.add("speak");
+    gifts.forEach(g => { const b = g.getBoundingClientRect(); sparkBurst(b.left + b.width / 2, b.top, 12); });
+  }
+  await wait(stealing ? 1700 : 2200);
+  thief.classList.remove("speak"); thief.classList.add("flip", "walking");
+  thief.style.setProperty("--dur", "1.5s"); thief.style.setProperty("--x", `${s.width + 40}px`);
   await wait(1600);
   thief.className = "thief"; heistBusy = false;
+  sayToast(heistMessage(stealing));
+}
+function heistMessage(stealing) {
+  if (!stealing) return "¡El duende volvió vestido de Santa y devolvió todos los regalos!";
   const left = winterScene.querySelectorAll(".tgift:not(.stolen)").length;
-  sayToast(left ? "¡Un duende gruñón se llevó un regalo!" : "¡Se llevó el último regalo! Ya no queda ninguno bajo el árbol.");
+  return left ? `¡Un duende gruñón se llevó un regalo! Quedan ${left}.` : "¡Se llevó el último regalo! Ya no queda ninguno bajo el árbol…";
 }
