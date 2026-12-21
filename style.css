@@ -497,3 +497,25 @@ body.modal-open {overflow:hidden;}
 }
 @media(min-width:701px) {.presents {left:0;right:0;justify-content:center;}}
 @media(min-width:701px) and (max-width:1250px) {.tree {left:41%;}}
+
+
+/* ===== Deseos-estrella dentro de la pantalla ===== */
+.sky-wishes {z-index:3;}
+.sky-star {border:0;background:none;padding:6px;margin:-6px;cursor:pointer;pointer-events:auto;}
+.sky-star:after {display:none;}
+.sky-tip {position:fixed;z-index:80;max-width:min(260px,calc(100vw - 24px));padding:9px 13px;background:#0b1b20f2;border:1px solid #d8bd8088;color:#f5e4c3;font:italic 16px/1.35 var(--serif);opacity:0;pointer-events:none;transition:opacity .25s;}
+.sky-tip.show {opacity:1;}
+.wish-lantern {max-width:calc(100vw - 32px);}
+@media(max-width:700px) {.winter-people {width:min(104vw,500px);}}
+@media(max-width:700px) {
+  .winter-scene {min-height:max(100svh,780px);}
+  .winter-content {margin-top:clamp(84px,14vh,160px);}
+}
+
+
+/* ===== Botón bloqueado hasta escuchar a todos ===== */
+.gold-button.locked {opacity:.5;filter:grayscale(.45);cursor:not-allowed;}
+.gold-button.locked:hover {transform:none;box-shadow:none;background:#8a542c55;}
+.listen-progress.nudge {animation:nudge .5s ease;}
+@keyframes nudge {20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.ppl.pending {filter:brightness(1.4) drop-shadow(0 0 8px #ffe2a0);}

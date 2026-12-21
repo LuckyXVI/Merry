@@ -43,7 +43,10 @@ function stopSnow() {
 
 document.getElementById("beginButton").addEventListener("click", () => showScene("letterScene"));
 document.getElementById("toWinterButton").addEventListener("click", () => showScene("winterScene"));
-document.getElementById("finaleButton").addEventListener("click", () => showScene("finaleScene"));
+document.getElementById("finaleButton").addEventListener("click", () => {
+  if (heard.size < people.length) { nudgeLocked(); return; }
+  showScene("finaleScene");
+});
 document.getElementById("restartButton").addEventListener("click", () => showScene("roomScene"));
 
 soundButton.addEventListener("click", async () => {
@@ -327,8 +330,7 @@ const wishesList = [
   ["Elena", "Que la paz llegue a las casas donde hoy hay silencio."],
   ["Mateo", "¡Este regalo es para ti! Pero no lo abras todavía."],
   ["Tomás", "Que el año nuevo nos encuentre juntos y con ganas de reír."],
-  ["Carmen", "Gracias por cada abrazo de este año."],
-  ["Ana", "Que la estrella del árbol brille hasta el seis de enero."]
+  ["Carmen", "Gracias por cada abrazo de este año."]
 ];
 const winterScene = document.getElementById("winterScene");
 const winterTree = winterScene.querySelector(".winter-tree");
@@ -342,7 +344,7 @@ let bubbleTimer;
 function setProgress() {
   listenProgress.textContent = heard.size === people.length
     ? "Todos han compartido su deseo. Ya puedes encender la Navidad."
-    : `Toca a quienes rodean el árbol · ${heard.size}/${people.length}`;
+    : `Toca a las 10 personas del árbol para continuar · ${heard.size}/${people.length}`;
 }
 function showWish(i) {
   const [who, text] = wishesList[i], el = people[i];
@@ -360,7 +362,7 @@ function showWish(i) {
   setProgress();
   if (heard.size === people.length) {
     winterScene.classList.add("all-heard");
-    finaleBtn.classList.add("ready");
+    finaleBtn.classList.add("ready"); finaleBtn.classList.remove("locked"); finaleBtn.setAttribute("aria-disabled", "false");
     const [x, y] = centerOf(winterScene.querySelector(".winter-star")); sparkBurst(x, y, 26);
   }
 }
@@ -382,7 +384,7 @@ function resetWinter() {
   heard.clear(); setProgress();
   people.forEach(p => p.classList.remove("heard"));
   bubble.classList.remove("show"); winterScene.classList.remove("all-heard"); winterTree.classList.remove("lit");
-  finaleBtn.classList.remove("ready");
+  finaleBtn.classList.remove("ready"); finaleBtn.classList.add("locked"); finaleBtn.setAttribute("aria-disabled", "true");
 }
 
 // ---------- Final: nombre, cuenta atrás y deseo a las estrellas ----------
@@ -406,17 +408,24 @@ function sendWish() {
   const text = wishInput.value.trim();
   if (!text) { wishInput.focus(); return; }
   wishInput.value = "";
-  const [x, y] = centerOf(wishInput);
+  let [x, y] = centerOf(wishInput);
+  x = Math.min(Math.max(x, innerWidth * .43), innerWidth * .57);
   const lantern = document.createElement("span");
   lantern.className = "wish-lantern"; lantern.textContent = text;
   lantern.style.left = `${x}px`; lantern.style.top = `${y}px`;
   document.body.appendChild(lantern);
   lantern.addEventListener("animationend", () => {
     lantern.remove();
-    if (skyWishes.children.length >= 14) skyWishes.firstChild.remove();
-    const star = document.createElement("span");
-    star.className = "sky-star"; star.textContent = "✦"; star.dataset.wish = text;
-    star.style.left = `${4 + Math.random() * 90}%`; star.style.top = `${5 + Math.random() * 30}%`;
+    const slot = (skyCount * 5) % 14, old = skyWishes.querySelector(`[data-slot="${slot}"]`);
+    if (old) old.remove();
+    const star = document.createElement("button");
+    star.type = "button"; star.className = "sky-star"; star.textContent = "✦";
+    star.dataset.wish = text; star.dataset.slot = slot;
+    star.setAttribute("aria-label", `Deseo: ${text}`);
+    star.style.left = `${6 + slot * (88 / 13)}%`; star.style.top = `${9 + (skyCount % 3) * 4}%`;
+    skyCount++;
+    star.addEventListener("click", () => showSkyTip(star));
+    star.addEventListener("mouseenter", () => showSkyTip(star));
     skyWishes.appendChild(star);
     sparkBurst(star.getBoundingClientRect().left, star.getBoundingClientRect().top, 10);
   });
@@ -447,3 +456,27 @@ snowGlobe.addEventListener("click", () => {
   }
   try { [3136, 3520, 4186].forEach((fr, i) => bellTone(fr, i * .12, .03)); } catch (error) { /* sin audio */ }
 });
+
+
+// ---------- Deseos-estrella: globo siempre dentro de la pantalla ----------
+let skyCount = 0, skyTipTimer;
+const skyTip = document.createElement("div");
+skyTip.className = "sky-tip"; skyTip.setAttribute("role", "status");
+document.body.appendChild(skyTip);
+function showSkyTip(star) {
+  skyTip.textContent = star.dataset.wish;
+  skyTip.classList.add("show");
+  const r = star.getBoundingClientRect(), m = 12;
+  const left = Math.max(m, Math.min(r.left + r.width / 2 - skyTip.offsetWidth / 2, innerWidth - skyTip.offsetWidth - m));
+  skyTip.style.left = `${left}px`; skyTip.style.top = `${r.bottom + 10}px`;
+  window.clearTimeout(skyTipTimer);
+  skyTipTimer = window.setTimeout(() => skyTip.classList.remove("show"), 4500);
+}
+
+
+// ---------- Candado: hay que escuchar a las 10 personas ----------
+function nudgeLocked() {
+  listenProgress.classList.remove("nudge"); void listenProgress.offsetWidth; listenProgress.classList.add("nudge");
+  people.forEach((p, i) => { if (!heard.has(i)) p.classList.add("pending"); });
+  window.setTimeout(() => people.forEach(p => p.classList.remove("pending")), 1800);
+}
