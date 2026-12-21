@@ -321,16 +321,16 @@ nameInput.addEventListener("keydown", e => { if (e.key === "Enter") signLetter()
 
 // ---------- Árbol: cada persona comparte un deseo ----------
 const wishesList = [
-  ["Marta", "Que nunca falte una mesa grande, con sitio para uno más."],
-  ["Leo", "¡Quiero que nieve mucho, pero que no haga frío!"],
-  ["Samuel", "Que cada luz encendida guíe a alguien de vuelta a casa."],
-  ["Lucía", "Que Santa lea mi carta y se acuerde de mi perro."],
-  ["Nico", "Quiero abrazar fuerte a todos hasta que me suelten."],
-  ["Paula", "Que los regalos sean pequeños y los recuerdos enormes."],
-  ["Elena", "Que la paz llegue a las casas donde hoy hay silencio."],
-  ["Mateo", "¡Este regalo es para ti! Pero no lo abras todavía."],
-  ["Tomás", "Que el año nuevo nos encuentre juntos y con ganas de reír."],
-  ["Carmen", "Gracias por cada abrazo de este año."]
+  ["Marta", "Que nunca falte una mesa grande, llena de amor y con sitio para uno más."],
+  ["Cayo", "Que esta Navidad esté llena de sorpresas, risas y momentos mágicos."],
+  ["Brian", "Que ninguna luz navideña deje de iluminar el camino de quien busca volver a casa."],
+  ["Karen", "Que Santa traiga mucha felicidad y que nunca se olvide de mis amigos."],
+  ["Juan", "Quiero una Navidad llena de juegos, risas y momentos inolvidables con mis amigos."],
+  ["Monse", "Que los regalos más bonitos no vengan envueltos, sino que sean momentos para recordar."],
+  ["Rosendo", "Que nunca falten motivos para tener esperanza y compartir una sonrisa."],
+  ["Perla", "¡Este regalo es para ti! Pero no lo abras todavía."],
+  ["Lucero", "Que la magia de la Navidad nos mantenga unidos y que el nuevo año nos regale mil motivos para sonreír."],
+  ["Hugo", "Que el mejor regalo sea seguir compartiendo momentos con las personas que queremos."]
 ];
 const winterScene = document.getElementById("winterScene");
 const winterTree = winterScene.querySelector(".winter-tree");
