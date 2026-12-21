@@ -378,12 +378,13 @@ function toggleTree() {
   winterTree.classList.toggle("lit");
   const [x, y] = centerOf(winterScene.querySelector(".winter-star")); sparkBurst(x, y, 16);
 }
-winterTree.addEventListener("click", toggleTree);
-winterTree.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTree(); } });
+winterTree.addEventListener("click", onTreeTap);
+winterTree.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTreeTap(); } });
 function resetWinter() {
   heard.clear(); setProgress();
   people.forEach(p => p.classList.remove("heard"));
   bubble.classList.remove("show"); winterScene.classList.remove("all-heard"); winterTree.classList.remove("lit");
+  resetHeist();
   finaleBtn.classList.remove("ready"); finaleBtn.classList.add("locked"); finaleBtn.setAttribute("aria-disabled", "true");
 }
 
@@ -479,4 +480,48 @@ function nudgeLocked() {
   listenProgress.classList.remove("nudge"); void listenProgress.offsetWidth; listenProgress.classList.add("nudge");
   people.forEach((p, i) => { if (!heard.has(i)) p.classList.add("pending"); });
   window.setTimeout(() => people.forEach(p => p.classList.remove("pending")), 1800);
+}
+
+// ---------- Sorpresa: tocar el árbol 3 veces seguidas ----------
+const thief = document.getElementById("thief");
+const heistToast = document.getElementById("heistToast");
+let treeTaps = 0, lastTreeTap = 0, heistBusy = false, toastTimer;
+function onTreeTap() {
+  const now = performance.now();
+  treeTaps = now - lastTreeTap < 900 ? treeTaps + 1 : 1;
+  lastTreeTap = now;
+  if (treeTaps >= 3) { treeTaps = 0; heist(); return; }
+  toggleTree();
+}
+function sayToast(text) {
+  heistToast.textContent = text; heistToast.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => heistToast.classList.remove("show"), 3800);
+}
+function resetHeist() {
+  winterScene.querySelectorAll(".tgift").forEach(g => g.classList.remove("stolen"));
+  thief.className = "thief"; heistBusy = false; heistToast.classList.remove("show");
+}
+async function heist() {
+  if (heistBusy) return;
+  const gifts = [...winterScene.querySelectorAll(".tgift:not(.stolen)")];
+  if (!gifts.length) { sayToast("Ya no queda ningún regalo bajo el árbol… ¡el duende se los llevó todos!"); return; }
+  heistBusy = true;
+  const gift = gifts[Math.floor(Math.random() * gifts.length)];
+  if (reduceMotion) { gift.classList.add("stolen"); sayToast("¡Un duende gruñón se llevó un regalo!"); heistBusy = false; return; }
+  const s = winterScene.getBoundingClientRect(), gr = gift.getBoundingClientRect();
+  const W = thief.offsetWidth, target = gr.left + gr.width / 2 - s.left - .114 * W - 6;
+  thief.className = "thief on"; thief.style.setProperty("--dur", "0s"); thief.style.setProperty("--x", `${s.width + 30}px`);
+  void thief.offsetWidth;
+  thief.style.setProperty("--dur", "2.4s"); thief.style.setProperty("--x", `${target}px`); thief.classList.add("walking");
+  await wait(2500); thief.classList.remove("walking");
+  await wait(450);
+  gift.classList.add("stolen"); thief.classList.add("holding");
+  const r = gift.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top, 12);
+  await wait(1700);
+  thief.classList.add("flip", "walking"); thief.style.setProperty("--dur", "1.5s"); thief.style.setProperty("--x", `${s.width + 40}px`);
+  await wait(1600);
+  thief.className = "thief"; heistBusy = false;
+  const left = winterScene.querySelectorAll(".tgift:not(.stolen)").length;
+  sayToast(left ? "¡Un duende gruñón se llevó un regalo!" : "¡Se llevó el último regalo! Ya no queda ninguno bajo el árbol.");
 }
