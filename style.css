@@ -452,3 +452,48 @@ body.modal-open {overflow:hidden;}
 .globe-plaque img {height:26px;width:auto;opacity:.82;mix-blend-mode:multiply;}
 @media(max-width:700px) {.snowglobe {left:auto;right:7%;bottom:5%;transform:scale(.82);transform-origin:bottom right;}}
 @media(prefers-reduced-motion:reduce) {.runner,.runner svg,.leg,.arm,.globe-snow i {animation:none!important;}.runner {transform:translateX(46px);}}
+
+
+/* ===== Música: botón destacado al entrar ===== */
+.top-actions {position:relative;}
+.sound-button.attention {border-color:#f3d58f;color:#fff0c4;animation:soundPulse 1.8s ease-in-out infinite;}
+@keyframes soundPulse {0%,100%{box-shadow:0 0 0 0 #f3d58f66}50%{box-shadow:0 0 0 9px #f3d58f00,0 0 18px #f3d58f66}}
+.sound-hint {position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;padding:6px 11px;border-radius:30px;background:#0b1720cc;border:1px solid #e8c98c55;color:#f2dfbd;font-size:10px;letter-spacing:.08em;pointer-events:none;animation:twinkle 2s infinite alternate;}
+.tree {z-index:5;}
+
+/* ===== Móvil: composición ordenada de la habitación ===== */
+@media(max-width:700px) {
+  .room-wall {min-height:max(100svh,720px);}
+  .wall-copy {top:88px;}
+  .window {top:380px;width:34vw;height:40vw;min-width:128px;min-height:150px;}
+  .window-flakes {top:386px;width:34vw;height:40vw;}
+  .tree {bottom:11%;width:50vw;height:40%;min-width:165px;}
+  .presents {left:0;right:0;justify-content:center;gap:9px;bottom:-5%;transform:scale(1.2);transform-origin:50% 100%;}
+  .gift {transform:none;}
+  .gift:hover,.gift:focus-visible {transform:translateY(-6px) rotate(-3deg);}
+  .snowglobe {bottom:10%;}
+  .scene-caption {bottom:42px;}
+}
+
+/* ===== Ajustes finos móvil ===== */
+@media(max-width:700px) {
+  .footer {display:none;}
+  .window {top:344px;}
+  .window-flakes {top:350px;}
+  .tree {left:5%;}
+  .presents {gap:15px;transform:scale(1.1);}
+}
+@media(max-width:360px) {
+  .presents {gap:9px;transform:scale(1);}
+  .snowglobe {transform:scale(.72);}
+}
+@media(max-width:700px) {.winter-people {width:min(108vw,520px);}}
+
+/* ===== Escritorio: el árbol ya no tapa el mensaje ===== */
+@media(min-width:701px) {
+  .wall-copy {z-index:6;}
+  .tree {left:47%;}
+  .snowglobe {left:auto;right:11%;}
+}
+@media(min-width:701px) {.presents {left:0;right:0;justify-content:center;}}
+@media(min-width:701px) and (max-width:1250px) {.tree {left:41%;}}

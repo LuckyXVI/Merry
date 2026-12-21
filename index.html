@@ -18,11 +18,9 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="Inicio">✦ <span>Una noche antes de Navidad</span></a>
     <div class="top-actions">
-      <label class="music-upload" for="musicFile" title="Elegir música navideña">
-        <span aria-hidden="true">♫</span><span class="music-label">Añadir música</span>
-      </label>
-      <input id="musicFile" type="file" accept="audio/*" hidden>
-      <button class="sound-button" id="soundButton" type="button" aria-label="Activar música" title="Activar o pausar música">♫</button>
+      
+      <button class="sound-button attention" id="soundButton" type="button" aria-label="Reproducir música" title="Reproducir o pausar música">♫</button>
+      <span class="sound-hint" id="soundHint" aria-hidden="true">Toca para la música ♫</span>
     </div>
   </header>
 
@@ -111,7 +109,7 @@
         <p class="letter-text" data-write>No necesitamos grandes cosas para encontrar la magia. A veces vive en una luz encendida, en una canción que conocemos de memoria, en una mesa compartida o en la alegría sencilla de estar aquí.</p>
         <p class="letter-text" data-write>Que esta temporada nos recuerde la importancia de agradecer lo que tenemos, abrazar a quienes queremos y conservar un lugar para la esperanza.</p>
         <p class="letter-signature" data-write>Que nunca nos falten motivos para volver a creer.</p>
-        <div class="sign-row" id="signRow"><label class="sr-only" for="nameInput">Tu nombre</label><input id="nameInput" maxlength="24" placeholder="Firma con tu nombre (opcional)" autocomplete="off"><button class="text-button" id="signBtn" type="button">Firmar ✒︎</button></div>
+        <div class="sign-row" id="signRow"><label class="sr-only" for="nameInput">Tu nombre</label><input id="nameInput" maxlength="24" placeholder="Tu nombre (opcional)" autocomplete="off"><button class="text-button" id="signBtn" type="button">Firmar ✒︎</button></div>
         <p class="signed-name" id="signedName" aria-live="polite"></p>
         <div class="letter-actions"><button class="text-button letter-skip" id="letterSkip" type="button">Mostrar completa</button><button class="gold-button" id="toWinterButton" type="button">Descubrir la noche <span>→</span></button></div>
       </div>
@@ -172,7 +170,7 @@
     </div>
   </div>
   <footer class="footer"><span>Hecho para celebrar la magia de la Navidad</span><span>✦</span></footer>
-  <audio id="christmasAudio" loop preload="none"></audio>
+  <audio id="christmasAudio" src="carol-of-the-bells.mp3" loop preload="auto"></audio>
   <script src="main.js"></script>
 </body>
 </html>

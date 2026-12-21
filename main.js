@@ -2,10 +2,8 @@ const scenes = [...document.querySelectorAll(".scene")];
 const snowLayer = document.getElementById("snowLayer");
 const audio = document.getElementById("christmasAudio");
 const soundButton = document.getElementById("soundButton");
-const musicFile = document.getElementById("musicFile");
 let snowTimer;
 let burstTimer;
-let musicReady = false;
 
 function showScene(id) {
   scenes.forEach(scene => scene.classList.toggle("active", scene.id === id));
@@ -48,24 +46,7 @@ document.getElementById("toWinterButton").addEventListener("click", () => showSc
 document.getElementById("finaleButton").addEventListener("click", () => showScene("finaleScene"));
 document.getElementById("restartButton").addEventListener("click", () => showScene("roomScene"));
 
-musicFile.addEventListener("change", event => {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  if (audio.dataset.objectUrl) URL.revokeObjectURL(audio.dataset.objectUrl);
-  const objectUrl = URL.createObjectURL(file);
-  audio.dataset.objectUrl = objectUrl;
-  audio.src = objectUrl;
-  musicReady = true;
-  audio.play().then(updateSoundButton).catch(() => {
-    soundButton.textContent = "♫";
-    soundButton.setAttribute("aria-label", "Reproducir música");
-  });
-});
 soundButton.addEventListener("click", async () => {
-  if (!musicReady) {
-    musicFile.click();
-    return;
-  }
   if (audio.paused) {
     try { await audio.play(); } catch (error) { console.warn("No se pudo reproducir el audio.", error); }
   } else {
@@ -77,6 +58,10 @@ function updateSoundButton() {
   const playing = !audio.paused;
   soundButton.textContent = playing ? "Ⅱ" : "♫";
   soundButton.setAttribute("aria-label", playing ? "Pausar música" : "Reproducir música");
+  if (playing) {
+    soundButton.classList.remove("attention");
+    document.getElementById("soundHint")?.remove();
+  }
 }
 audio.addEventListener("play", updateSoundButton);
 audio.addEventListener("pause", updateSoundButton);
