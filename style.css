@@ -520,7 +520,7 @@ body.modal-open {overflow:hidden;}
 @keyframes nudge {20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .ppl.pending {filter:brightness(1.4) drop-shadow(0 0 8px #ffe2a0);}
 
-/* ===== Sorpresa del duende gruñón ===== */
+/* ===== Sorpresa del gruñón del Grinch ===== */
 .winter-tree {touch-action:manipulation;}
 .tgift {transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s ease,opacity .35s ease;}
 .tgift.stolen {transform:translateY(-14px) scale(.2);opacity:0;}
