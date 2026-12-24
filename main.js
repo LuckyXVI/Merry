@@ -547,7 +547,43 @@ async function heist() {
   sayToast(heistMessage(stealing));
 }
 function heistMessage(stealing) {
-  if (!stealing) return "¡Con el corazón tres veces más grande, el Grinch regresó vestido de Santa para devolver cada uno de los regalos!";
+  if (!stealing) return "¡El duende volvió vestido de Santa y devolvió todos los regalos!";
   const left = winterScene.querySelectorAll(".tgift:not(.stolen)").length;
-  return left ? `¡El gruñon del Grinch se llevó un regalo! Quedan ${left}.` : "¡Se llevó el último regalo! Ya no queda ninguno bajo el árbol…";
+  return left ? `¡Un duende gruñón se llevó un regalo! Quedan ${left}.` : "¡Se llevó el último regalo! Ya no queda ninguno bajo el árbol…";
 }
+
+
+// ---------- Mensaje del 25 de diciembre ----------
+// Se muestra una vez al día el 25 de diciembre. Para verlo antes: agrega ?navidad=1 al enlace.
+const xmas = document.getElementById("xmasGreeting");
+const xmasClose = document.getElementById("xmasClose");
+let xmasTrigger = null;
+const isChristmasDay = (d = new Date()) => d.getMonth() === 11 && d.getDate() === 25;
+function openXmas(force = false) {
+  if (xmas.classList.contains("open")) return;
+  const key = `navidad-${new Date().getFullYear()}`;
+  try { if (!force && localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (error) { /* sin almacenamiento */ }
+  xmasTrigger = document.activeElement;
+  xmas.classList.add("open"); xmas.setAttribute("aria-hidden", "false");
+  xmasClose.focus();
+  window.setTimeout(() => { sparkBurst(innerWidth * .3, innerHeight * .35, 22); sparkBurst(innerWidth * .7, innerHeight * .3, 22); }, 500);
+}
+function closeXmas() {
+  xmas.classList.remove("open"); xmas.setAttribute("aria-hidden", "true");
+  xmasTrigger?.focus?.();
+}
+xmasClose.addEventListener("click", closeXmas);
+document.getElementById("xmasOk").addEventListener("click", closeXmas);
+xmas.addEventListener("click", event => { if (event.target === xmas) closeXmas(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape" && xmas.classList.contains("open")) closeXmas(); });
+function scheduleXmas() {
+  const now = new Date();
+  if (new URLSearchParams(location.search).has("navidad")) { window.setTimeout(() => openXmas(true), 700); return; }
+  if (isChristmasDay(now)) { window.setTimeout(() => openXmas(), 900); return; }
+  // Si la página está abierta en Nochebuena, el mensaje aparece al llegar la medianoche.
+  if (now.getMonth() === 11 && now.getDate() === 24) {
+    const midnight = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
+    window.setTimeout(() => openXmas(), midnight - now + 500);
+  }
+}
+scheduleXmas();
